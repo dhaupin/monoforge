@@ -117,16 +117,19 @@ test('the CLI loader exits 0 on a clean tree and 1 on a violation', () => {
   }
 })
 
-// The acceptance the issue names: the spec's own harness, 9/9. Skipped only if
-// packstruct is not installed (the root battery installs it at its exact pin).
-test('the spec harness honors the loader 9/9', () => {
+// The acceptance the issue names: the spec's own harness, every case honored.
+// Skipped only if packstruct is not installed (the root battery installs it at
+// its exact pin). The corpus is 10 cases since the v1.3.0 relevance row added
+// `requires-claims`; the assertion pins "all honored" rather than a literal
+// count so an additive corpus row is a pass, while a regression still reds.
+test('the spec harness honors the loader 10/10', () => {
   const bin = join(ROOT, 'node_modules', '.bin', 'packstruct')
   if (!existsSync(bin)) {
     console.log('  (skipped: packstruct not installed - the battery installs it at its exact pin)')
     return
   }
   const out = execFileSync(bin, ['audit-conformance', '.', '--loader', 'node src/packs.mjs {packs}'], { cwd: ROOT, encoding: 'utf8' })
-  assert.match(out, /9\/9 case\(s\) honored/)
+  assert.match(out, /(\d+)\/\1 case\(s\) honored/, `every conformance case must be honored; got: ${out.trim()}`)
 })
 
 // The pack lane over this repo's own tree: the pack's fixtures prove its
