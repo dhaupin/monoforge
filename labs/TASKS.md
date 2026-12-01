@@ -246,3 +246,13 @@ Every family project publishes to npm; the project's own surfaces did not always
 - **Proof.** A new npm-parity test proves each shipped surface links the published `package.json` name, so a rename or a dropped surface reds instead of shipping a package nobody can find.
 - **Battery + lint:docs green.**
 - **No version bump.**
+
+### 2026-11-03 - session: the factory card said 1.1.0 (version-truth blind spot)
+
+Found by reading the family, not by a red test: `factory.json` said **1.1.0** while `package.json` said **1.2.0**. The 1.2.0 release commit (`2d0c94e`) moved `package.json`, `README.md` and `CHANGELOG.md` and left the factory card behind.
+
+- **Why it is not cosmetic.** `factory.json` is the config-of-record that the stamp, cut and lock lanes READ: `src/cut.mjs:190` takes `factory.version` into the cut package, `src/lock.mjs:23` falls back to `fcfg.version`, and `src/stamp.mjs:66` substitutes `__VERSION__` from the stamped config. A stale card stamps new repos with a version the factory no longer is.
+- **Why the census missed it.** `test/version-truth.mjs` pinned `web/package.json` and the README H1, and explicitly classified "the factory.json example blob in the README" as lawful. It never looked at the ROOT `factory.json`. Reproduced: `node test/version-truth.mjs` passed at 1.2.0 while the card said 1.1.0.
+- **Fix, both halves.** The card now says 1.2.0, and the census pins the root `factory.json` version against `package.json`. Verified the new leg bites by running it against the stale card first (FAIL, named), then against the fix (PASS, 2 surfaces). An absent card still passes - a stamped host is not required to carry one.
+- **Battery.** `npm test` green (86 + 9 + 11 + ...), `npm run check` green through docs/language/pins/packs/conformance.
+- **No version bump** - this is a truth repair, not a release.
