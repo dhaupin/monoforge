@@ -262,3 +262,8 @@ Found by reading the family, not by a red test: `factory.json` said **1.1.0** wh
 - **What moved.** `package.json` and `package-lock.json` carry `eyestruct 1.1.0 -> 1.4.0`; the `test.yml` pin comments now name the exact trio (`eyestruct 1.4.0`, `packstruct 1.1.3`, `crashtest 1.4.0`).
 - **Why it is safe.** 1.4.0 is additive; the factory's eyes gate reads the committed ledger the same way.
 - **Gates.** `npm test` and `npm run check` green.
+
+### 2026-12-02 - session: Agent time adopted
+
+- `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the mechanical conventions. Prose policy, not a battery check.
+- Gates: `npm run check` green.
