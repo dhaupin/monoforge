@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **The `eyestruct` devDependency moves to 1.4.0.** The factory's eyes gate runs the session-canon cut; 1.4.0 is additive, so the existing gate surface and the committed ledger read unchanged. The `test.yml` pin comments now name the exact trio the lock resolves (`eyestruct 1.4.0`, `packstruct 1.1.3`, `crashtest 1.4.0`).
 
+- **Agent time is a house rule.** `AGENTS.md` carries the maintainer policy near the top: stop when done, stop when stuck, spend budget on understanding, leave the trail. It is prose policy, not a battery check (railyard#125).
+
 ### Fixed: the npm parity gate had no teeth (it passed with the link deleted)
 
 The gate claimed to prove every surface advertises the package on npm, but it
