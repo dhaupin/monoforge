@@ -256,3 +256,9 @@ Found by reading the family, not by a red test: `factory.json` said **1.1.0** wh
 - **Fix, both halves.** The card now says 1.2.0, and the census pins the root `factory.json` version against `package.json`. Verified the new leg bites by running it against the stale card first (FAIL, named), then against the fix (PASS, 2 surfaces). An absent card still passes - a stamped host is not required to carry one.
 - **Battery.** `npm test` green (86 + 9 + 11 + ...), `npm run check` green through docs/language/pins/packs/conformance.
 - **No version bump** - this is a truth repair, not a release.
+
+### 2026-12-02 - session: the eyestruct 1.4.0 devDependency bump
+
+- **What moved.** `package.json` and `package-lock.json` carry `eyestruct 1.1.0 -> 1.4.0`; the `test.yml` pin comments now name the exact trio (`eyestruct 1.4.0`, `packstruct 1.1.3`, `crashtest 1.4.0`).
+- **Why it is safe.** 1.4.0 is additive; the factory's eyes gate reads the committed ledger the same way.
+- **Gates.** `npm test` and `npm run check` green.

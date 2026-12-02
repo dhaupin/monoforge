@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed (2026-12-02)
+
+- **The `eyestruct` devDependency moves to 1.4.0.** The factory's eyes gate runs the session-canon cut; 1.4.0 is additive, so the existing gate surface and the committed ledger read unchanged. The `test.yml` pin comments now name the exact trio the lock resolves (`eyestruct 1.4.0`, `packstruct 1.1.3`, `crashtest 1.4.0`).
+
 ### Fixed: the npm parity gate had no teeth (it passed with the link deleted)
 
 The gate claimed to prove every surface advertises the package on npm, but it
