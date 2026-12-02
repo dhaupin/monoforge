@@ -1,5 +1,8 @@
 # labs - monoforge (staging mount)
 
+**2026-11-03 - the npm parity gate earned its teeth.** The family law is "a new law ships with a test", but this gate had stopped biting: it passed if any one of several surfaces carried the npm link, so a deleted footer link went unnoticed (measured: docs layout link removed, old gate 3 pass / 0 fail). Rewritten as a predicate over an explicit REQUIRED surface list, resolving the literal URL, {{ site.npm_url }} and {{ site.title }} against docs/_config.yml, with two mutation tests proving a stripped surface and a wrong-package link are both refused. Verified both ways: clean tree green, deleted link red (2 fail). monoforge's docs title is `monoforge docs`, so `{{ site.title }}` cannot build its npm URL; the footer carries the literal and the gate says so.
+
+
 Rolling work log for the monoforge staging tree, in the family TASKS convention. The two PRDs here are carried byte-exact from dhaupin/monoforge (labs/, upstream commit f8e45fb):
 
 - prd-factory.md - the factory itself (new / doctor / lock / cut verbs)
@@ -232,3 +235,35 @@ Unblocked by prestruct 1.5.0 (it widened its peer ceilings `react`/`react-dom` `
 ### 2026-11-13 (cont.) - the release posts were invisible to the sitemap (permalink shape)
 
 Every `docs/discussions/announcing-vX.Y.Z.md` carried a dotted, slashless permalink; Jekyll emits the page extensionless (Ruby reads the `.0` as a file extension) and freestruct's `.html`/`.htm` scanner never sees it - no sitemap `<loc>`, no og/canonical, though the pages serve 200. The live sitemap listed none of them. Fix: trailing-slash every permalink; rebuild the index (rows link the slash form, newest first, stale "staged for the tag" markers corrected against the registry). Two biting tests in the post-permalinks test. Ported from eyestruct.
+
+---
+
+### 2026-11-14 - session: the npm link parity pass
+
+Every family project publishes to npm; the project's own surfaces did not always say so. This session closes that gap and holds it with a test.
+
+- **Surfaces.** The docs footer, the docs nav, and the landing nav each link the npm package where they did not before.
+- **Proof.** A new npm-parity test proves each shipped surface links the published `package.json` name, so a rename or a dropped surface reds instead of shipping a package nobody can find.
+- **Battery + lint:docs green.**
+- **No version bump.**
+
+### 2026-11-03 - session: the factory card said 1.1.0 (version-truth blind spot)
+
+Found by reading the family, not by a red test: `factory.json` said **1.1.0** while `package.json` said **1.2.0**. The 1.2.0 release commit (`2d0c94e`) moved `package.json`, `README.md` and `CHANGELOG.md` and left the factory card behind.
+
+- **Why it is not cosmetic.** `factory.json` is the config-of-record that the stamp, cut and lock lanes READ: `src/cut.mjs:190` takes `factory.version` into the cut package, `src/lock.mjs:23` falls back to `fcfg.version`, and `src/stamp.mjs:66` substitutes `__VERSION__` from the stamped config. A stale card stamps new repos with a version the factory no longer is.
+- **Why the census missed it.** `test/version-truth.mjs` pinned `web/package.json` and the README H1, and explicitly classified "the factory.json example blob in the README" as lawful. It never looked at the ROOT `factory.json`. Reproduced: `node test/version-truth.mjs` passed at 1.2.0 while the card said 1.1.0.
+- **Fix, both halves.** The card now says 1.2.0, and the census pins the root `factory.json` version against `package.json`. Verified the new leg bites by running it against the stale card first (FAIL, named), then against the fix (PASS, 2 surfaces). An absent card still passes - a stamped host is not required to carry one.
+- **Battery.** `npm test` green (86 + 9 + 11 + ...), `npm run check` green through docs/language/pins/packs/conformance.
+- **No version bump** - this is a truth repair, not a release.
+
+### 2026-12-02 - session: the eyestruct 1.4.0 devDependency bump
+
+- **What moved.** `package.json` and `package-lock.json` carry `eyestruct 1.1.0 -> 1.4.0`; the `test.yml` pin comments now name the exact trio (`eyestruct 1.4.0`, `packstruct 1.1.3`, `crashtest 1.4.0`).
+- **Why it is safe.** 1.4.0 is additive; the factory's eyes gate reads the committed ledger the same way.
+- **Gates.** `npm test` and `npm run check` green.
+
+### 2026-12-02 - session: Agent time adopted
+
+- `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the mechanical conventions. Prose policy, not a battery check.
+- Gates: `npm run check` green.

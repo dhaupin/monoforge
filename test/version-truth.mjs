@@ -46,6 +46,21 @@ if (h1) {
   }
 }
 
+// The root factory.json: this repo's own identity card, and it carries a
+// `version` field that the stamp/cut/lock lanes READ (`src/cut.mjs`,
+// `src/lock.mjs`, `src/stamp.mjs`). A stale value here is not cosmetic -- it
+// stamps a new repo with a version the factory no longer is. It was missed by
+// this census through 1.2.0 (factory.json said 1.1.0 while package.json said
+// 1.2.0), so the surface is pinned here rather than trusted.
+let factoryVer
+try { factoryVer = readJson('factory.json').version } catch { /* absent is fine: a stamped host need not carry one */ }
+if (factoryVer !== undefined) {
+  surfaces.push('factory.json version field')
+  if (factoryVer !== v) {
+    problems.push(`factory.json version ${factoryVer} but package.json says ${v} - factory.json is the config-of-record the stamp lane copies into new repos, so move it with the bump`)
+  }
+}
+
 if (problems.length) {
   console.error(`version-truth: FAIL (single truth = package.json ${v})`)
   for (const p of problems) console.error(`  - ${p}`)
