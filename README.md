@@ -1,4 +1,4 @@
-# monoforge 1.2.0
+# monoforge 1.2.1
 
 The struct-family factory: stamp a fleet repo from proven template blocks, doctor it for truth, lock it verifiably.
 

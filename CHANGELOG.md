@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-04
+
+### Changed (2026-12-04)
+
+- **Adopted the coreforge 1.1.4 shell.** `site.config.js` is the one identity source; `coreforge sync` derives the engine configs, the webmanifest, and the Jekyll config. The SSR config is the import adapter, and the landing shell, nav/footer, paint-scheme presets, and docs layout are the shell's. The docs nav is root-relative; freestruct prepends the `/monoforge` baseurl.
+- **coreforge 1.1.4.** The residue gate scans only the shell's structural surfaces, so this tree's docs may discuss `FORGE-TODO` without failing its own doctor.
+
 ### Changed (2026-12-02)
 
 - **The `eyestruct` devDependency moves to 1.4.0.** The factory's eyes gate runs the session-canon cut; 1.4.0 is additive, so the existing gate surface and the committed ledger read unchanged. The `test.yml` pin comments now name the exact trio the lock resolves (`eyestruct 1.4.0`, `packstruct 1.1.3`, `crashtest 1.4.0`).
