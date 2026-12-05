@@ -139,7 +139,7 @@ test('a whole stamp runs in memory: config, walk, tokens, gitignore, manifest', 
 test('the workerd bundle carries no node:* and stamps through memoryFs', { skip: !hasEsbuild() && 'esbuild not installed (root npm ci only) - the CF Pages build covers the bundle' }, async () => {
   // Build the same artifact the Pages build produces.
   execFileSync(process.execPath, [join(root, 'web/scripts/build-canary.mjs')], { cwd: root, stdio: 'pipe' })
-  const bundlePath = join(root, 'web/functions/_lib/monoforge-engine.mjs')
+  const bundlePath = join(root, 'web/functions/_lib/engine.mjs')
   assert.ok(existsSync(bundlePath), 'the canary bundle was built')
   const bundled = readFileSync(bundlePath, 'utf8')
   const leaked = bundled.match(/(?:from|require\()\s*["'](node:[a-z/]+)["']/g)
