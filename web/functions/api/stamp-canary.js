@@ -7,11 +7,11 @@
 // A 200 with the expected file list is the compat claim, proven at the fam
 // mount rather than asserted in a README (monoforge#27).
 //
-// The engine is imported through the bundled `_lib/monoforge-engine.mjs`, built
+// The engine is imported through the bundled `_lib/engine.mjs`, built
 // by `web/scripts/build-canary.mjs` before `vite build` (esbuild bundles the
 // src/ engine for workerd; `node:fs` is never reached because memoryFs is
 // passed and the Node default install lives only in the Node entrypoints).
-import { stamp, memoryFs } from '../_lib/monoforge-engine.mjs'
+import { stamp, memoryFs } from '../_lib/engine.mjs'
 import { CANARY_TEMPLATES, CANARY_FACTORY } from '../_lib/canary-templates.mjs'
 
 // The template SOURCE root and the stamp OUTPUT dir must be separate: the
