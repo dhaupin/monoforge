@@ -16,7 +16,7 @@ import { join } from 'node:path'
 // `web/` (`npm run build`), while a direct `node web/scripts/build-canary.mjs`
 // runs from the repo root. Both must find `src/`.
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
-const outfile = join(repoRoot, 'web', 'functions', '_lib', 'monoforge-engine.mjs')
+const outfile = join(repoRoot, 'web', 'functions', '_lib', 'engine.mjs')
 
 await build({
   entryPoints: [join(repoRoot, 'src/workers.mjs')],
