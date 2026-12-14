@@ -49,7 +49,15 @@ export default {
   // --- docs ---------------------------------------------------------------
   // docsUrl is the full public docs URL; docsHost is the Jekyll `url` (the
   // freestruct layer reads host + path separately).
+  profile: '',
+
+  mount: {
+    path: '/',
+    mode: 'root',
+  },
+
   docs: {
+    enabled: true,
     title: 'monoforge docs',
     url: 'https://docs.creadev.org/monoforge',
     host: 'https://docs.creadev.org',
@@ -60,11 +68,29 @@ export default {
   // The two axes as data. themeKey/schemeKey are protocol constants shared by
   // the pre-paint bootstrap, both switches, and the docs layout - they are NOT
   // brand, so they stay stable across rebrands.
+  layout: {
+    kit: '',
+  },
+
   theme: {
+    pack: '',
     themeKey: 'site-theme',
     schemeKey: 'site-paint-scheme',
     defaultMode: 'light',
     defaultScheme: 'petrol',
+  },
+
+  // --- build lifecycle (the site's engine runs inside monoforge) ----------
+  build: {
+    prebuild: [],
+    check: [],
+    verify: [],
+  },
+
+  // --- performance budget (gzip KB) ----------------------------------------
+  performance: {
+    jsKb: 200,
+    cssKb: 30,
   },
 
   // --- nav vocabulary -----------------------------------------------------
@@ -74,6 +100,7 @@ export default {
   // renders the text link).
   nav: [
     { label: 'Home', to: '/', end: true, group: 'site' },
+    { label: 'Kit', to: '/kit', group: 'site' },
     ...(npmUrl ? [{ label: 'npm', href: npmUrl, group: 'out' }] : []),
     { label: 'GitHub', href: 'https://github.com/dhaupin/monoforge', group: 'out' },
   ],
@@ -85,31 +112,9 @@ export default {
   ],
 
   // --- suite launcher -----------------------------------------------------
-  // The apps menu: one list the landing header and the docs header render.
-  // It rides beside the menu trigger (the launcher sits LEFT of the burger).
-  // The template ships the full family suite; an adopter may edit it.
-  apps: [
-    { id: "vant", name: "Vant", url: "https://vant.creadev.org", blurb: "The agent OS that remembers its own work: a git-backed brain served over MCP, governed like any member." },
-    { id: "coreforge", name: "Coreforge", url: "https://coreforge.creadev.org", blurb: "The site rig: one config file, four verbs, two surfaces, zero hand-editing of brand data." },
-    { id: "monoforge", name: "Monoforge", url: "https://monoforge.creadev.org", blurb: "The stamp: new, cut, doctor, and lock, so a repo is born from proven blocks with its truth slots filled." },
-    { id: "crashtest", name: "Crashtest", url: "https://crashtest.creadev.org", blurb: "Adversarial in-process QA: seeded campaigns whose verdicts refuse new exploits by name." },
-    { id: "eyestruct", name: "Eyestruct", url: "https://eyestruct.creadev.org", blurb: "Deterministic look and diff over the rendered surface, with committed visual memory in labs/.eyes/." },
-    { id: "poststruct", name: "Poststruct", url: "https://poststruct.creadev.org", blurb: "Audit over what actually shipped: baked HTML, links, i18n, and feeds, plus the family voice module." },
-    { id: "govstruct", name: "Govstruct", url: "https://govstruct.creadev.org", blurb: "The controller layer: one manifest of members, one render surface per shape, one doctor that verifies suite truth." },
-    { id: "memstruct", name: "Memstruct", url: "https://memstruct.creadev.org", blurb: "The memory interchange: one record format and one merge contract, so any two memory systems exchange memory without a rewrite." },
-    { id: "gamestruct", name: "Gamestruct", url: "https://gamestruct.creadev.org", blurb: "One semantic tree, two lanes: the same named, role-tagged nodes serve a human on a screen reader and a machine agent, with one event stream." },
-    { id: "prestruct", name: "Prestruct", url: "https://prestruct.creadev.org", blurb: "Build-time prerendering and structured-data injection: one index.html per route, one sitemap." },
-    { id: "freestruct", name: "Freestruct", url: "https://freestruct.creadev.org", blurb: "The after-build SEO layer: runs and injects over the baked output, basePath aware." },
-    { id: "gistory", name: "Gistory", url: "https://gistory.creadev.org", blurb: "The prompt keeper and the prototype factory: staging trees plus the ferry that lands proven blocks." },
-    { id: "stegoframe", name: "Stegoframe", url: "https://stegoframe.creadev.org", blurb: "A steganography frame for carrying payloads inside images." },
-    { id: "audithole", name: "Audithole", url: "https://audithole.creadev.org", blurb: "A hole to drop an audit through: inspect what a build actually shipped." },
-    { id: "migrare", name: "Migrare", url: "https://migrare.creadev.org", blurb: "A migration tool, parked: the work is on hold and the rebrand is deferred, so it stays a status, not a removal." },
-    { id: "packstruct", name: "Packstruct", url: "https://packstruct.creadev.org", blurb: "The shared /packs spec and its zero-dependency lint CLI; one manifest, entry, and lifecycle contract." },
-    { id: "creadev", name: "Creadev.org", url: "https://creadev.org", blurb: "The shop and the home site: the reference deployment every other member is proven against." },
-    { id: "synmergia", name: "Synmergia", url: "https://synmergia.com", blurb: "The reference deployment: 55 families, 344 edges; the runtime loader, the authoring baseline and the public Codex all read the declaration." },
-    { id: "tresridge", name: "Tresridge", url: "https://tresridge.creadev.org", blurb: "The .tres relation standard: one edge grammar, one resolution contract, many hosts. Speaks packstruct v1 as both host and producer." },
-    { id: "railyard", name: "Railyard", url: "https://railyard.creadev.org", blurb: "The composer and the real factory: declares the suite, holds the mount registry, dispatches work across it." },
-  ],
+  // One list feeds both headers; the launcher sits LEFT of the burger.
+  // A site with no suite ships an empty list and renders nothing.
+  apps: [],
 
   // --- routes -------------------------------------------------------------
   // One entry per Route in web/src/AppLayout.jsx; drives the sitemap, the
@@ -127,12 +132,62 @@ export default {
       },
     },
     {
+      path: '/why',
+      priority: '0.7',
+      changefreq: 'monthly',
+      meta: {
+        title: 'Why | monoforge',
+        description:
+          'Generated green is never shipped. Why a factory repo must refuse unfilled slots instead of warning, and why stamped blocks come only from instances already proven.',
+      },
+    },
+    {
+      path: '/what',
+      priority: '0.7',
+      changefreq: 'monthly',
+      meta: {
+        title: 'What | monoforge',
+        description:
+          'One zero-dependency factory: stamp a repo from proven blocks, doctor it against the truth battery, cut a component family, and lock the green tree with a checksum.',
+      },
+    },
+    {
+      path: '/about',
+      priority: '0.5',
+      changefreq: 'yearly',
+      meta: {
+        title: 'About | monoforge',
+        description:
+          'Who builds monoforge, the struct family it stamps for, and the MIT license and provenance terms.',
+      },
+    },
+    {
+      path: '/packs',
+      priority: '0.6',
+      changefreq: 'monthly',
+      meta: {
+        title: 'Packs | monoforge',
+        description:
+          'monoforge carries no packs of its own yet, deliberately: a pack lands when a failure class does. This page states the family pack contract and where packs run today.',
+      },
+    },
+    {
+      path: '/status',
+      priority: '0.6',
+      changefreq: 'weekly',
+      meta: {
+        title: 'Family status | monoforge',
+        description:
+          'The family-status@1 dialect: every struct-family member serves its verdicts at /status.json, generated on every web build, and reads the others with the same schema.',
+      },
+    },
+    {
       path: '/terms',
       priority: '0.3',
       changefreq: 'yearly',
       meta: {
         title: 'Terms | monoforge',
-        description: 'Terms of use for the monoforge shell and this site.',
+        description: 'Terms of use for the monoforge shell and this site: what you may build with it, and the warranty it does not carry.',
       },
     },
     {
@@ -141,7 +196,7 @@ export default {
       changefreq: 'yearly',
       meta: {
         title: 'Privacy | monoforge',
-        description: 'What this site collects: nothing hidden, no tracking states to find.',
+        description: 'What this site collects: nothing hidden, no tracking states to find, and no third-party script reading your page.',
       },
     },
   ],
