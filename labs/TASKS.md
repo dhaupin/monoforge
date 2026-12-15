@@ -2,7 +2,6 @@
 
 **2026-11-03 - the npm parity gate earned its teeth.** The family law is "a new law ships with a test", but this gate had stopped biting: it passed if any one of several surfaces carried the npm link, so a deleted footer link went unnoticed (measured: docs layout link removed, old gate 3 pass / 0 fail). Rewritten as a predicate over an explicit REQUIRED surface list, resolving the literal URL, {{ site.npm_url }} and {{ site.title }} against docs/_config.yml, with two mutation tests proving a stripped surface and a wrong-package link are both refused. Verified both ways: clean tree green, deleted link red (2 fail). monoforge's docs title is `monoforge docs`, so `{{ site.title }}` cannot build its npm URL; the footer carries the literal and the gate says so.
 
-
 Rolling work log for the monoforge staging tree, in the family TASKS convention. The two PRDs here are carried byte-exact from dhaupin/monoforge (labs/, upstream commit f8e45fb):
 
 - prd-factory.md - the factory itself (new / doctor / lock / cut verbs)
@@ -116,7 +115,6 @@ Promoted `staging` to `main` (fast-forward - `main` was a strict ancestor, no di
 - Wired as `npm run lint:pins` inside each repo's publish gate (`check` / `gate` / `prepublishOnly`) and CI, and the guard's own battery (`check-action-pins.test.*`) rides `npm test`.
 - Each repo's workflows were already SHA-pinned, so the guard is now mechanical here too. Receipt: `ACTION PINS: PASS (13 ref(s), all SHA-pinned)`, pin battery 8/8, full battery green.
 
-
 ## 2026-11-03 - living refs follow the rename (flowforge -> coreforge)
 
 The member `flowforge` is renamed **coreforge** (govstruct PRD 16.5). The rig is renamed, not forked, so this repo's living references follow.
@@ -140,12 +138,9 @@ The family carried four docs topologies - freestruct's `docs-lane.yml`, coreforg
 - **The template ships the thin caller (same pass).** `templates/monoforge-headless/.github/workflows/docs.yml` was still the pre-consolidation inline runbook (stale pagefind `latest` scrape, `npx freestruct@1.1.0`, floating `@v4`/`@v3` pins) - the drift every stamped repo would have inherited. It is now a thin caller of the same lane. Every action ref in the headless battery (`docs.yml`, `publish.yml`, `test.yml`) is SHA-pinned. `test/templates.test.cjs` gains a template-tree pin check with a planted-float fixture (the family pin guard scans root `.github/workflows` only, so the template needed its own teeth).
 - **Receipts:** `npm test` 74/74 + the pin battery 8/8; `npm run check` green (pins 8 refs / 4 workflows, docs, language, forge-shapes).
 
-
 - **The pin guard now scans `action.yml` (2026-11-04 sweep).** The family pin guard (`scripts/check-action-pins.cjs`) scanned only `.github/workflows/`, so a floating `uses:` in a repo-root composite Action manifest went unseen. crashtest's `action.yml` (the gate other repos add) carried `actions/setup-node@v6` and `actions/upload-artifact@v6` plus a duplicated `default:` key; both are now pinned and the key is gone. The guard scans the manifest alongside the workflows, and its battery proves the new leg bites. Sweep finding; no version bump.
 
-
 - **The link check comes back on (2026-11-04 sweep).** `docs/freestruct.config.yml` carried `linkCheck: false` - a workaround parked under freestruct 1.1.0, whose strict link checker had no `basePath` awareness and false-failed every baseurl'd site on its own nav (freestruct#32). The parked comment named the lift condition: "when #32 ships in a pinned release." The family now pins freestruct 1.2.0 (the basePath-aware strip), so the toggle returns to `linkCheck: true` and the default strict link gate is back on. Receipts: `npm test` 10/10, `npm run check` green.
-
 
 - **The .gitignore docs block carries the in-tree Jekyll + pagefind products (2026-11-10 sweep, coreforge#48).** Propagated from the coreforge adopter sweep (dhaupin/coreforge#52): a local `npm run docs` / `bundle exec jekyll build` + pagefind run drops its products beside the source, and the belt-and-suspenders block named only some of them. It now carries `docs/.jekyll-cache/`, `docs/.jekyll-metadata`, `docs/pagefind/`, and `docs/pagefind*`, so a local build leaves no untracked noise. No version bump.
 
@@ -191,7 +186,6 @@ The family release-readiness pass (owner-driven) swept all eight island sites. O
 - **The parent receipt.** The full pass (CSP sweep = no live bug remains; `npm audit --omit=dev` = 0 vulnerabilities across all eleven packages; `npm pack --dry-run` clean; two railyard ledger drifts fixed) lives in `dhaupin/railyard` (`CHANGELOG.md` + `labs/TASKS.md`).
 - **No version bump.**
 
-
 ### 2026-11-12 - session: the Dependabot flow lands (railyard#31)
 
 - **Change.** Added `.github/dependabot.yml` (weekly Monday, grouped minor/patch, majors alone, plus the `github-actions` ecosystem). npm directories `/`, `/web`.
@@ -228,7 +222,6 @@ Unblocked by prestruct 1.5.0 (it widened its peer ceilings `react`/`react-dom` `
 - **The fix.** A new doctor check `packs-undelivered` (`E_PACKS_UNDELIVERED`): when a tree carries `packs/public/<name>/`, the doctor refuses any pack dir not delivered by `files` (neither a bare `packs/` nor an exact `packs/public/<name>`). Canon-free by construction - a tree with no `packs/public/` stays silent - so it bites only a repo that already carries packs. The code is registered in `spec/refusals.json` (the harness refuses an unregistered code). `test/harness.test.mjs` gains the bite both ways: an omitted pack refuses by name, whitelisting `packs/` clears it.
 - **The cut (1.1.1 -> 1.2.0, minor).** A new doctor capability is a minor. The version-truth surfaces moved together: `package.json`, `package-lock.json`, the README H1 status copy. `## [Unreleased]` is cut to `## [1.2.0] - 2026-11-13` (the /web family-matrix entry from the previous session rides the cut; its "no version bump" closer is reworded to name the ride). Adds the v1.2.0 release post and its index row; the stale v1.1.0 index row ("staged") is corrected to "on npm".
 - **No tag yet** - the tag is the owner gate (the OIDC ladder publishes on `v*`).
-
 
 ---
 
@@ -267,3 +260,18 @@ Found by reading the family, not by a red test: `factory.json` said **1.1.0** wh
 
 - `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the mechanical conventions. Prose policy, not a battery check.
 - Gates: `npm run check` green.
+
+## 2026-12-05 - the public status page was red and could not say why
+
+`https://monoforge.creadev.org/status.json` served `doctor 2 RED` (1 FAIL, 1 WARN) at commit `99da51d` - the same commit where `monoforge doctor` here reports 0/0 PASS. So the finding is environment-shaped, and the page gave a reader no way to tell which check spoke. That is the worse defect: a public red row that says only a number makes the reader guess, and this page exists to refuse guesses.
+
+The leg now carries its findings. `web/scripts/build-status.mjs` copies up to 8 `{ level, id, message }` rows (message cut to its first line, 240 chars) into the leg, and only when there are any, so a clean member's file is byte-identical to before. `FamilyStatusIsland.jsx` renders the ids beside the verdict and puts the doctor's own sentences in the `title`. The field is additive; a `family-status@1` reader that does not know it still reads the file. `test/status.test.mjs` pins the shape, the one-line rule, and the cap.
+
+What was ruled out here, so the next session does not repeat it:
+
+- root `node_modules` absent (the Pages build's shape: root directory `web`, `npm run build`). `npm test` is dependency-free - it passes with `node_modules` moved aside, so the doctor's `npm-test` leg is not the cause.
+- a dirty tree from the build itself. `node web/scripts/build-canary.mjs && node web/scripts/build-status.mjs` leaves `git status --porcelain` empty here, so `git-dirty` (the WARN, most likely, in the Pages environment) is not caused by the canary locally.
+- nested `node_modules` scanned as prose: `walkFiles` skips the directory name at every depth, and `.gitignore` patterns are honored.
+- the four docs gates, `dash-law`, `publish-gate`, and the package-path checks all pass here, and none of them read the environment.
+
+The next deploy answers it: the red row will name its ids. Do not guess further before that file is in front of you.
