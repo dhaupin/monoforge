@@ -67,8 +67,8 @@ const site = {
       "group": "site"
     },
     {
-      "label": "Kit",
-      "to": "/kit",
+      "label": "Packs",
+      "to": "/packs",
       "group": "site"
     },
     {

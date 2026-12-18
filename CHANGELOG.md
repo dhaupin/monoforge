@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed: the dead `Kit` nav link
+
+- The `/kit` **sitemap** entry was retired in the 1.5.1 pass, but the **nav** entry was not: `nav` still carried `{ label: 'Kit', to: '/kit' }`, so every page's header rendered a link to a route that has never existed. `coreforge check-nav` names it (`nav: "Kit" -> /kit has no route`) - a nav entry renders on every page, which is why it is a worse 404 than a sitemap one.
+- It is now `{ label: 'Packs', to: '/packs' }`: the page this site already ships (and already declares in `routes`), which no nav entry pointed at. The link count is unchanged; only the dead destination moved.
+- Receipts: `check-nav` PASS (4 internal links across nav, footer, apps), `check-routes` PASS (8 routes agree).
+
+
 ### Changed: the shell is coreforge 1.7.0, and its CLI reference moved to `shell-cli/`
 
 - `coreforge update` took 1.6.0 -> 1.7.0. The shell's CLI reference no longer claims `cli/`; it ships at `docs/shell-cli.md` (`shell-cli/`). This tree had never edited the shell's copy, and the update moved it (`moved: docs/cli.md -> docs/shell-cli.md`).
