@@ -17,17 +17,18 @@
     "src/",
     "templates/",
     "spec/",
-    "packs/"
+    "packs/",
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node test/run.mjs && node test/version-truth.mjs && node test/distribution-run.mjs && node --test test/templates.test.cjs test/workers-compat.test.mjs test/harness.test.mjs test/packs.test.mjs test/ship-from-download.test.cjs test/release-verify.test.cjs test/docs-frontmatter.test.cjs test/web-imports.test.cjs test/status.test.mjs test/docs-post-permalinks.test.mjs test/npm-parity.test.cjs && node --test test/check-action-pins.test.cjs && node --test test/check-prestruct-pins.test.cjs",
+    "test": "node test/run.mjs && node test/version-truth.mjs && node test/distribution-run.mjs && node --test test/templates.test.cjs test/shell-blocks.test.cjs test/workers-compat.test.mjs test/harness.test.mjs test/packs.test.mjs test/ship-from-download.test.cjs test/release-verify.test.cjs test/docs-frontmatter.test.cjs test/web-imports.test.cjs test/status.test.mjs test/docs-post-permalinks.test.mjs test/npm-parity.test.cjs && node --test test/check-action-pins.test.cjs && node --test test/check-prestruct-pins.test.cjs",
     "lint:packs": "node bin/forge.mjs lint-packs --deep",
     "lint:pins": "node scripts/check-action-pins.cjs",
     "conform:packs": "packstruct audit-conformance . --loader \"node src/packs.mjs {packs}\"",
     "packs": "node scripts/run-packs.mjs",
     "lint:docs": "node scripts/check-docs-frontmatter.cjs && node scripts/check-docs-links.cjs && node scripts/check-docs-style.cjs && node scripts/check-fiction-signatures.cjs && node scripts/check-jekyll-filters.cjs",
     "lint:language": "node scripts/check-language.cjs",
-    "check": "npm test && npm run lint:docs && npm run lint:pins && npm run lint:prestruct-pins && npm run lint:language && npm run lint:packs && npm run conform:packs && npm run packs",
+    "check": "npm test && npm run check:blocks && npm run lint:docs && npm run lint:pins && npm run lint:prestruct-pins && npm run lint:language && npm run lint:packs && npm run conform:packs && npm run packs",
     "prepublishOnly": "npm run check",
     "icons:adopt": "node scripts/adopt-icons.mjs",
     "lint:prestruct-pins": "node scripts/check-prestruct-pins.cjs",
@@ -39,13 +40,16 @@
     "update:check": "coreforge update --check",
     "doctor": "coreforge doctor",
     "build:web": "npm run build --prefix web",
-    "build:verify": "coreforge build --verify"
+    "build:verify": "coreforge build --verify",
+    "sync:blocks": "node scripts/render-shell-blocks.mjs",
+    "check:blocks": "node scripts/render-shell-blocks.mjs --check"
   },
   "devDependencies": {
-    "coreforge": "1.8.3",
+    "coreforge": "1.10.5",
     "crashtest": "1.4.0",
     "eyestruct": "1.5.0",
-    "packstruct": "1.1.5"
+    "packstruct": "1.1.5",
+    "poststruct": "1.7.0"
   },
   "engines": {
     "node": ">=20"

@@ -32,3 +32,23 @@ Every file here is either extracted from the factory's own 0.9.0 lock archive (t
 | `web/public/*.png` + `icon.svg` | the monoforge mark, rendered with the family og tooling (@resvg/resvg-js, text-free like the sibling mounts) |
 | `docs` frontmatter normalized | rig contract: baseurl-relative permalinks, layout + title + description; no leading slash except the reserved home `/` |
 | `docs/index.md`, `docs/verbs.md`, `docs/packs.md`, `docs/search.md` | bodies kept; frontmatter + the home page's usage block made truthful to the CLI |
+
+## Engine pins (read by `coreforge check-manifest-pins`)
+
+| engine | pin | where |
+| --- | --- | --- |
+| prestruct | `1.8.0` | `web/package.json` |
+| freestruct | `1.7.0` | `.github/workflows/docs-deploy.yml` |
+| poststruct | `1.7.0` | root `devDependencies` and the stamped manifest |
+| crashtest | `1.4.0` | the stamped test lane |
+| eyestruct | `1.5.0` | the stamped test lane |
+| packstruct | `1.1.5` | root `devDependencies` |
+
+## Shell blocks (monoforge#123)
+
+| file | receipt |
+| --- | --- |
+| `src/shell-blocks.mjs` | renders the `docs-shell` + `ci` coreforge blocks and the adopter release lane for a stamp; the template tree is the worker fallback |
+| `scripts/render-shell-blocks.mjs` | `npm run sync:blocks` / `check:blocks` - regenerates the generated template copies and refuses drift |
+| `templates/monoforge/docs/_layouts/default.html`, `_includes/`, `_freestruct/`, `assets/`, `Gemfile`, `icon.svg` | GENERATED from `coreforge blocks --profile docs-shell` by the script above |
+| `templates/monoforge-headless/.github/workflows/{docs,publish,staging-ff-sync,test}.yml` | GENERATED from `coreforge blocks --profile ci` (the docs lane renamed `docs.yml`); publish from `coreforge/lib/publish/render.cjs` |

@@ -275,3 +275,11 @@ What was ruled out here, so the next session does not repeat it:
 - the four docs gates, `dash-law`, `publish-gate`, and the package-path checks all pass here, and none of them read the environment.
 
 The next deploy answers it: the red row will name its ids. Do not guess further before that file is in front of you.
+
+
+## 2026-12-26 - monoforge renders the shell it stamps (#123)
+
+- **The ask** - the factory vendors the shell's docs rig and CI lanes, so its copies drift from the coreforge the factory installs. Coreforge#477 added `coreforge blocks`; this pass makes monoforge consume it.
+- **Stamp** - `src/shell-blocks.mjs` renders `docs-shell` + `ci` from `coreforge/blocks` and the adopter release lane from `coreforge/lib/publish/render.cjs`, then overlays them on the template copy; a worker bundle with no coreforge falls back to the template bytes. `coreforge` is now a runtime dependency, not a dev-only tool.
+- **Gate** - `scripts/render-shell-blocks.mjs` writes the template copies (`npm run sync:blocks`) and `--check` refuses drift (`npm run check:blocks`, folded into `npm run check`); `test/shell-blocks.test.cjs` compares every generated path to a fresh render.
+- **Receipts** - `coreforge doctor` 0 fails, `npm run check` green, monoforge self-test PASS with `shellBlocks.rendered >= 10`, and the refreshed docs/CI lanes are the coreforge 1.10.5 + blocks shapes.

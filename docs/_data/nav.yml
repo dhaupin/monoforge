@@ -20,6 +20,16 @@
       url: /search
 - title: Reference
   items:
+    - title: CLI
+      url: /shell-cli
+    - title: Theme
+      url: /theme
+    - title: Connectors
+      url: /connectors
+    - title: Release lanes
+      url: /release-lanes
+    - title: Packages
+      url: /packages
     - title: Release posts
       url: /discussions
 - title: Operations
