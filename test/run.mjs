@@ -7,6 +7,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import '../src/fs-node.mjs' // install the node:fs storage adapter as the default
+import { readFileSync } from 'node:fs'
 import stamp from '../src/stamp.mjs'
 import doctor from '../src/doctor.mjs'
 
@@ -35,6 +36,9 @@ const r3 = await stamp(d3)
 assert(r3.ok === true, 'clean stamp should succeed')
 assert(existsSync(join(d3, '.gitignore')), 'stamp should materialize .gitignore from the template')
 assert(existsSync(join(d3, '.github/workflows/publish.yml')), 'stamp should carry the release ladder')
+assert(r3.shellBlocks && (r3.shellBlocks.rendered >= 10 || /blocks|Cannot find package/.test(r3.shellBlocks.error || '')), `stamp should render the shell blocks from coreforge or record the fallback (got: ${JSON.stringify(r3.shellBlocks)})`)
+const d3layout = readFileSync(join(d3, 'docs/_layouts/default.html'), 'utf8')
+assert(/data-theme=/.test(d3layout) && !/__[A-Z][A-Z0-9_]*__/.test(d3layout), 'stamped docs layout is the rendered shell, filled, not the stale copy')
 const readme = require3(join(d3, 'README.md').replace('file://', ''))
 assert(/test-forge/.test(readme) && /FORGE-TODO/.test(readme), 'stamped README carries the name and its unfilled truth slots')
 

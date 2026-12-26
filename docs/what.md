@@ -1,5 +1,5 @@
 ---
-version: '1.0'
+version: 1.2.1
 permalink: what/
 layout: default
 title: What monoforge is
