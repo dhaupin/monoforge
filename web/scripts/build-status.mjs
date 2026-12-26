@@ -98,6 +98,17 @@ export async function build(root = REPO_ROOT) {
   }
   const { counts, findings = [], ok } = report
 
+  // The leg carries WHY it is red. A public page that shows "2 RED" and stops
+  // is a number pretending to be a receipt: the reader cannot tell a failing
+  // test from a deploy that could not run one. Optional field (family-status@1
+  // readers ignore what they do not know), capped so a broken tree cannot
+  // inflate the file, one line each - the same shape the doctor prints.
+  const said = findings.slice(0, 8).map((f) => ({
+    level: f.level,
+    id: f.id || null,
+    message: String(f.message || '').split('\n')[0].slice(0, 240),
+  }))
+
   let asOf = 'worktree'
   try {
     asOf = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
@@ -118,6 +129,7 @@ export async function build(root = REPO_ROOT) {
         verdict: ok ? 'PASS' : 'RED',
         cases: findings.length,
         counts: { FAIL: counts.fail, WARN: counts.warn },
+        ...(said.length ? { findings: said } : {}),
         ledger: 'monoforge doctor (src/doctor.mjs)',
       },
     ],

@@ -254,6 +254,9 @@ html[data-theme="light"] .theme-switch .icon-moon { display: block; }
 table:not(.attacks) { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table:not(.attacks) td code { white-space: nowrap; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-6); }
+/* A leg that names its findings: the id list stays quiet, the title carries
+   the doctor's own sentence. */
+.leg-why { color: var(--ink-soft); font-size: var(--text-7); cursor: help; }
 table.attacks { border-collapse: collapse; width: 100%; font-size: var(--text-9); }
 table.attacks th { text-align: left; background: var(--raised); color: var(--ink); padding: var(--space-9) var(--space-11); border-bottom: 1px solid var(--line); white-space: nowrap; }
 table.attacks td { padding: var(--space-9) var(--space-11); border-bottom: 1px solid var(--line); vertical-align: top; }
