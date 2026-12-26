@@ -50,5 +50,6 @@ Every file here is either extracted from the factory's own 0.9.0 lock archive (t
 | --- | --- |
 | `src/shell-blocks.mjs` | renders the `docs-shell` + `ci` coreforge blocks and the adopter release lane for a stamp; the template tree is the worker fallback |
 | `scripts/render-shell-blocks.mjs` | `npm run sync:blocks` / `check:blocks` - regenerates the generated template copies and refuses drift |
+| `templates/shell-blocks.json` | sha256 manifest of every generated shell block; `check:blocks` grades it even when the installed coreforge predates the block seam |
 | `templates/monoforge/docs/_layouts/default.html`, `_includes/`, `_freestruct/`, `assets/`, `Gemfile`, `icon.svg` | GENERATED from `coreforge blocks --profile docs-shell` by the script above |
 | `templates/monoforge-headless/.github/workflows/{docs,publish,staging-ff-sync,test}.yml` | GENERATED from `coreforge blocks --profile ci` (the docs lane renamed `docs.yml`); publish from `coreforge/lib/publish/render.cjs` |

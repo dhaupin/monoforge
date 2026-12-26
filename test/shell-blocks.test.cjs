@@ -44,6 +44,21 @@ test('every shell-owned template file is a fresh coreforge render', async (t) =>
   }
 })
 
+test('the sha manifest covers every generated template file', async () => {
+  const crypto = require('node:crypto')
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'templates', 'shell-blocks.json'), 'utf8'))
+  assert.equal(manifest.schema, 1)
+  assert.equal(manifest.generatedBy, 'coreforge blocks')
+  const files = Object.entries(manifest.files)
+  assert.ok(files.length >= 10, `manifest carries only ${files.length} file(s)`)
+  for (const [rel, want] of files) {
+    const target = path.join(root, rel)
+    assert.ok(fs.existsSync(target), `manifest names a missing file: ${rel}`)
+    const got = crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex')
+    assert.equal(got, want, `manifest hash differs: ${rel} - run npm run sync:blocks`)
+  }
+})
+
 test('the old hand-kept docs stylesheet is gone', async () => {
   const { SHELL_BLOCK_PATHS } = await load()
   for (const rel of SHELL_BLOCK_PATHS) assert.ok(!fs.existsSync(path.join(root, rel)), `stale template file: ${rel}`)

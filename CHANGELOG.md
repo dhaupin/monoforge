@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed: the shell's docs rig and CI lanes are rendered from the installed coreforge
 
 - `monoforge` no longer treats its copied docs layout, docs assets and CI lanes as hand-kept template bytes. `src/shell-blocks.mjs` asks the installed `coreforge/blocks` seam for the `docs-shell` and `ci` profiles and overlays that render at stamp time; `publish.yml` comes from coreforge's own `lib/publish/render.cjs`. A worker bundle with no coreforge package falls back to the template copies.
-- `npm run sync:blocks` regenerates those template copies from the installed coreforge, and `npm run check:blocks` (part of `npm run check`) refuses a copy that drifted. `test/shell-blocks.test.cjs` compares every vendored file byte-for-byte with a fresh render.
+- `npm run sync:blocks` regenerates those template copies from the installed coreforge and writes `templates/shell-blocks.json`, a sha256 manifest of the render. `npm run check:blocks` (part of `npm run check`) always grades the files against that manifest, so a hand edit fails today; when `coreforge >= 1.11.0` is installed it also compares every file byte-for-byte with a fresh render. `test/shell-blocks.test.cjs` covers both the manifest and the fresh-render comparison.
 - The template now ships the current docs layout (theme switch, apps launcher, pagefind modal, tokenized palette) and the four shell CI lanes, including the release lane that packs/attaches/verifies its tarball. The old `docs/assets/css/style.css` is gone.
 - Receipts: `coreforge doctor` 0 fails, `npm run check` green, and a stamp carries `shellBlocks.rendered` files with no raw token. Issue #123.
 
