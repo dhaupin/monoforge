@@ -14,13 +14,16 @@ const STALE = ['templates/monoforge/docs/assets/css/style.css']
 
 export const SHELL_BLOCK_PATHS = [...STALE]
 
+// The specifiers are built at runtime so a worker bundle (esbuild) leaves the
+// import alone: this seam is Node-only, and a worker has no coreforge package.
+const loadCoreforge = () =>
+  Promise.all([
+    import(['coreforge', 'blocks'].join('/')),
+    import(['coreforge', 'lib', 'publish', 'render.cjs'].join('/')),
+  ])
+
 export async function renderShellBlocks({ load } = {}) {
-  const [{ resolveBlock }, render] = load
-    ? await load()
-    : await Promise.all([
-        import('coreforge/blocks'),
-        import('coreforge/lib/publish/render.cjs'),
-      ])
+  const [{ resolveBlock }, render] = load ? await load() : await loadCoreforge()
   const { renderPublishLane } = render.default ?? render
   const docs = await resolveBlock('docs-shell', { fillIdentity: false })
   const ci = await resolveBlock('ci', { fillIdentity: false })
