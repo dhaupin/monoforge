@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "generatedBy": "coreforge blocks",
+  "files": {
+    "templates/monoforge-headless/.github/workflows/docs.yml": "cbbdf7677e62753cfa2dc701172b322f8c2f02712b52daf2ac079a0905880d1c",
+    "templates/monoforge-headless/.github/workflows/publish.yml": "1c086107dfe95db3311bc1a6bdb30f0352cdc9c19bc695222ce09fbcf245fafa",
+    "templates/monoforge-headless/.github/workflows/staging-ff-sync.yml": "d438b51951f3a12af0222e187aa0d52d1a437c4784411103d27f5a9d44235993",
+    "templates/monoforge-headless/.github/workflows/test.yml": "4c03ec8ac2ba4afda4d4a8455f4411269bd8490aa8f750356a872c18b08c4c6f",
+    "templates/monoforge/docs/_freestruct/inject-brand.html": "97c97941ba11fb4cf0cfda640f47158b9435ae1cdf6b5741ca93e53f5852a6f0",
+    "templates/monoforge/docs/_includes/apps-menu.html": "8f038ebb8fd3b3c1c30aa681c3e5a452cbaff04b3a14d3f92c8ac3d6a01aaacc",
+    "templates/monoforge/docs/_layouts/default.html": "a8902b10f1d92800146120060648fbc7cd66285aaa54d7c4ea057db8872edae1",
+    "templates/monoforge/docs/assets/apps-menu.css": "16ec7d2d9c5340f86c0a181b7fcc74fc3bb9d3bbf8553f027f97ab967a94659a",
+    "templates/monoforge/docs/assets/content.css": "d081157ac256ee7cd4509bd9927d39242a63da4360ee5aa510b1652d2a2f8c50",
+    "templates/monoforge/docs/assets/docs-theme.css": "2212087a5323f9739871a36acf6890e15c48cc58db0e2bc7d7a8ba9ee5ade816",
+    "templates/monoforge/docs/assets/fonts/inter-var-latin.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+    "templates/monoforge/docs/assets/fonts/OFL.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "templates/monoforge/docs/assets/site.css": "fc54e75a04f0a33bde4c78a7c06c6a384af525b70586b54f9054f71999890d50",
+    "templates/monoforge/docs/Gemfile": "da1acbc5df9ed956d4d12395fa8a2cca4a410ad23f394fe7dd349d0f84259ba9",
+    "templates/monoforge/docs/icon.svg": "9826d31535b91cff2f825263e5136b748a63960dc65d7138ced5329aba0a1e3a"
+  }
+}

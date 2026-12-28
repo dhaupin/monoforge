@@ -12,6 +12,13 @@ const site = {
   "docsOnly": false,
   "repo": "https://github.com/dhaupin/monoforge",
   "npm": "https://www.npmjs.com/package/monoforge",
+  "release": {
+    "publishers": [
+      "npm"
+    ],
+    "tagTrigger": true,
+    "refuseZero": true
+  },
   "author": "dhaupin",
   "license": "MIT",
   "keywords": "monoforge, factory, scaffold, generator, ci, stamp, doctor, lock, struct-family, creadev, prerender, prestruct",
@@ -54,6 +61,9 @@ const site = {
     "prebuild": [],
     "check": [],
     "verify": []
+  },
+  "web": {
+    "mode": "shell"
   },
   "performance": {
     "jsKb": 200,

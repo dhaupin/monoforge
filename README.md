@@ -4,6 +4,8 @@ The struct-family factory: stamp a fleet repo from proven template blocks, docto
 
 One law: **generated green is never shipped.** The stamp layer carries only what two proven instances already validated (poststruct + packstruct); the doctor runs the same truth battery the fleet reads (tests, docs gates, release ladder, dash law); unfilled `FORGE-TODO` slots are failures, not warnings, because a shipped placeholder is a shipped lie.
 
+Site: <https://monoforge.creadev.org>. Docs: <https://docs.creadev.org/monoforge>.
+
 ## Usage
 
 ```bash

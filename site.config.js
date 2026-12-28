@@ -34,6 +34,7 @@ export default {
   docsOnly: false,
   repo: 'https://github.com/dhaupin/monoforge',
   npm: npmUrl,
+  release: { publishers: ['npm'], tagTrigger: true, refuseZero: true },
   author: 'dhaupin',
   license: 'MIT',
   keywords:
@@ -85,6 +86,10 @@ export default {
     prebuild: [],
     check: [],
     verify: [],
+  },
+
+  web: {
+    mode: 'shell',
   },
 
   // --- performance budget (gzip KB) ----------------------------------------

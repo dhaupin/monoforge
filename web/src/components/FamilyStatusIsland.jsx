@@ -25,8 +25,16 @@ const SIBLINGS = [
 
 function legSummary(legs) {
   // One line per leg: "doctor 1 PASS", built from the file's own numbers -
-  // the island never derives a count of its own.
-  return legs.map((l) => `${l.leg} ${l.cases} ${l.verdict}`)
+  // the island never derives a count of its own. A leg that carries findings
+  // also names them: a red row that says only "2 RED" makes the reader guess
+  // which check spoke, and a guess is the thing this page exists to refuse.
+  return legs.map((l) => ({
+    line: `${l.leg} ${l.cases} ${l.verdict}`,
+    why: Array.isArray(l.findings) && l.findings.length ? l.findings.map((f) => f.id || f.level) : null,
+    detail: Array.isArray(l.findings) && l.findings.length
+      ? l.findings.map((f) => `${f.level}${f.id ? ` ${f.id}` : ''}: ${f.message}`).join('\n')
+      : null,
+  }))
 }
 
 export default function FamilyStatusIsland() {
@@ -92,9 +100,15 @@ export default function FamilyStatusIsland() {
               {row.ok ? (
                 <>
                   <td>
-                    {legSummary(row.data.legs).map((line, i) => (
+                    {legSummary(row.data.legs).map((leg, i) => (
                       <span key={i}>
-                        <code>{line}</code>
+                        <code>{leg.line}</code>
+                        {leg.why && (
+                          <span className="leg-why" title={leg.detail}>
+                            {' '}
+                            ({leg.why.join(', ')})
+                          </span>
+                        )}
                         {i < row.data.legs.length - 1 && ' · '}
                       </span>
                     ))}

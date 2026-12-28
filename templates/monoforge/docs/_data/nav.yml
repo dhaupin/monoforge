@@ -1,0 +1,8 @@
+# The stamped docs menu (the shell layout reads site.data.nav).
+# Keep every page the template ships reachable; add a group as the repo grows.
+- title: Overview
+  items:
+  - title: Home
+    url: /
+  - title: Search
+    url: /search

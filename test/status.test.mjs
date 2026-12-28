@@ -50,6 +50,21 @@ test('status: the dialect fields and leg derive from the truth battery', async (
   }
 })
 
+test('status: a red leg names its findings, one line each, capped', async () => {
+  const many = Array.from({ length: 20 }, (_, i) => ({ level: 'fail', id: `id-${i}`, message: `line ${i}\nsecond line` }))
+  const src = `export default async () => (${JSON.stringify({ counts: { fail: 20, warn: 0 }, findings: many, ok: false })})\n`
+  const root = fixtureRepo({ doctorSrc: src, blocks: [{ name: 'site' }] })
+  try {
+    const s = await build(root)
+    const leg = s.legs[0]
+    assert.equal(leg.verdict, 'RED')
+    assert.equal(leg.findings.length, 8, 'the file cannot be inflated by a broken tree')
+    assert.deepEqual(leg.findings[0], { level: 'fail', id: 'id-0', message: 'line 0' })
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('status: a failing battery degrades the leg to RED (never a fake PASS)', async () => {
   const root = fixtureRepo({ doctorSrc: FAIL_DOCTOR, blocks: [{ name: 'site' }] })
   try {
