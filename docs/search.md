@@ -1,5 +1,5 @@
 ---
-version: '1.0'
+version: 1.2.1
 permalink: search/
 layout: default
 title: Search

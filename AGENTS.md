@@ -39,3 +39,7 @@ And there are no breaks in the sense of rest - there is no between-turns state t
 
 ## Release
 - 1.0.0 rides OIDC; publish.yml refuses 0.x. 0.x landed by hand.
+
+## Shell blocks: render, don't copy (#123)
+
+The docs rig and CI lanes under `templates/` are generated from the installed `coreforge`, never hand-edited. `npm run sync:blocks` writes them from `coreforge/blocks` plus `lib/publish/render.cjs` and records every sha in `templates/shell-blocks.json`; `npm run check:blocks` refuses a manifest mismatch today and also compares a fresh render once `coreforge >= 1.11.0` is installed. It runs inside `npm run check`. A coreforge bump is one command (`npm run sync:blocks`) and the committed template copies move with the lockfile.

@@ -68,6 +68,8 @@ export function tokenReplacements(cfg, stampDate) {
     ['__DOCS_URL__', cfg.docsPath],
     ['__STAMP_DATE__', stampDate],
     ['__STAMP_TOOL__', STAMP_TOOL],
+    ['__COREFORGE_CLI__', 'coreforge'],
+    ['__LANE_REPO__', 'dhaupin/freestruct'],
   ]
 }
 
@@ -129,7 +131,6 @@ export default async function stamp(dir, opts = {}) {
   }
   if (resolved.size === 0) return { ok: false, code: 'E_TEMPLATE_EMPTY', slot: profile, error: `profile "${profile}" resolved to no files - the scaffold is missing templates/${profile}/` }
 
-  fs.mkdirSync(dir, { recursive: true })
   // Coexistence: on a re-stamp, a template path whose on-disk bytes no longer
   // match the receipt's recorded hash is host-authored (crashtest.config.js,
   // scenario packs, an edited AGENTS/CI lane) - skip it, loudly, never bleed.
@@ -150,6 +151,39 @@ export default async function stamp(dir, opts = {}) {
     copied.push(rel)
   }
 
+  // The shell-owned template files (docs rig + CI lanes) are rendered from the
+  // installed coreforge, not trusted to a vendored copy. A worker bundle has no
+  // coreforge package; it falls back to the template copies, which the drift
+  // test grades against a fresh render.
+  const shellBlocks = { rendered: 0 }
+  if (opts.shellBlocks !== false) {
+    try {
+      const { renderShellBlocks } = await import('./shell-blocks.mjs')
+      const rendered = await renderShellBlocks()
+      for (const [tplRel, buf] of rendered) {
+        const rel = tplRel.startsWith('templates/monoforge/')
+          ? tplRel.slice('templates/monoforge/'.length)
+          : tplRel.startsWith('templates/monoforge-headless/')
+            ? tplRel.slice('templates/monoforge-headless/'.length)
+            : null
+        if (!rel) continue
+        const dest = join(dir, rel)
+        const exists = fs.existsSync(dest)
+        if (exists && restamp) {
+          const recorded = priorHashes[rel]
+          const onDisk = sha256(fs.readFileSync(dest))
+          if (recorded && onDisk !== recorded) { skipped.push(rel); continue }
+        }
+        fs.mkdirSync(dirname(dest), { recursive: true })
+        fs.writeFileSync(dest, buf)
+        copied.push(rel)
+        shellBlocks.rendered++
+      }
+    } catch (e) {
+      shellBlocks.error = e.message
+    }
+  }
+
   const stampDate = new Date().toISOString().slice(0, 10)
   const reps = tokenReplacements(cfg, stampDate)
   const touched = []
@@ -164,6 +198,7 @@ export default async function stamp(dir, opts = {}) {
       const rel = relative(dir, p)
       if (restamp && skipped.includes(rel)) continue
       if (restamp && !copied.includes(rel) && rel !== 'gitignore.tmpl') continue
+      if (/\.(?:woff2?|png|jpe?g|gif|webp|ico|pdf|zip|gz)$/i.test(rel)) { touched.push(rel); continue }
       let s = fs.readFileSync(p, 'utf8')
       const before = s
       // Function replacers, never string-form: a config value carrying $& or
@@ -216,5 +251,5 @@ export default async function stamp(dir, opts = {}) {
     files: touched,
     hashes,
   }, null, 2) + '\n')
-  return { ok: true, dir, filled, manifest: touched.length, skipped, restamp, cfg }
+  return { ok: true, dir, filled, manifest: touched.length, skipped, restamp, cfg, shellBlocks }
 }

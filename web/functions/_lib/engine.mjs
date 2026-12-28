@@ -1,3 +1,56 @@
+var __defProp = Object.defineProperty;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
+};
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+
+// src/shell-blocks.mjs
+var shell_blocks_exports = {};
+__export(shell_blocks_exports, {
+  SHELL_BLOCK_PATHS: () => SHELL_BLOCK_PATHS,
+  renderShellBlocks: () => renderShellBlocks
+});
+async function renderShellBlocks({ load } = {}) {
+  const [{ resolveBlock }, render] = load ? await load() : await loadCoreforge();
+  const { renderPublishLane } = render.default ?? render;
+  const docs = await resolveBlock("docs-shell", { fillIdentity: false });
+  const ci = await resolveBlock("ci", { fillIdentity: false });
+  const out = /* @__PURE__ */ new Map();
+  for (const [rel, buf] of docs.files) {
+    if (rel.startsWith("docs/")) out.set(DOCS_ROOT + rel.slice("docs/".length), buf);
+  }
+  for (const [rel, buf] of ci.files) {
+    if (!rel.startsWith(".github/workflows/")) continue;
+    const name = rel.slice(".github/workflows/".length);
+    out.set(CI_ROOT + (CI_RENAME[name] ?? name), buf);
+  }
+  out.set(CI_ROOT + "publish.yml", Buffer.from(renderPublishLane({ flavor: "adopter", publishers: ["npm"] }), "utf8"));
+  return out;
+}
+var DOCS_ROOT, CI_ROOT, CI_RENAME, STALE, SHELL_BLOCK_PATHS, loadCoreforge;
+var init_shell_blocks = __esm({
+  "src/shell-blocks.mjs"() {
+    DOCS_ROOT = "templates/monoforge/docs/";
+    CI_ROOT = "templates/monoforge-headless/.github/workflows/";
+    CI_RENAME = { "docs-deploy.yml": "docs.yml" };
+    STALE = ["templates/monoforge/docs/assets/css/style.css"];
+    SHELL_BLOCK_PATHS = [...STALE];
+    loadCoreforge = () => Promise.all([
+      import(["coreforge", "blocks"].join("/")),
+      import(["coreforge", "lib", "publish", "render.cjs"].join("/"))
+    ]);
+  }
+});
+
 // src/paths.mjs
 var norm = (p) => {
   const abs = String(p).startsWith("/");
@@ -394,7 +447,9 @@ function tokenReplacements(cfg, stampDate) {
     ["__SITE_URL__", cfg.siteDomain],
     ["__DOCS_URL__", cfg.docsPath],
     ["__STAMP_DATE__", stampDate],
-    ["__STAMP_TOOL__", STAMP_TOOL]
+    ["__STAMP_TOOL__", STAMP_TOOL],
+    ["__COREFORGE_CLI__", "coreforge"],
+    ["__LANE_REPO__", "dhaupin/freestruct"]
   ];
 }
 var stampToolName = STAMP_TOOL;
@@ -437,7 +492,6 @@ async function stamp(dir, opts = {}) {
     return { ok: false, code: "E_TEMPLATE_RESOLUTION", slot: profile, error: `template resolution failed: ${e.message}` };
   }
   if (resolved.size === 0) return { ok: false, code: "E_TEMPLATE_EMPTY", slot: profile, error: `profile "${profile}" resolved to no files - the scaffold is missing templates/${profile}/` };
-  fs.mkdirSync(dir, { recursive: true });
   const priorHashes = restamp && receipt.hashes && typeof receipt.hashes === "object" ? receipt.hashes : {};
   const skipped = [];
   const copied = [];
@@ -456,6 +510,33 @@ async function stamp(dir, opts = {}) {
     fs.copyFileSync(src, dest);
     copied.push(rel);
   }
+  const shellBlocks = { rendered: 0 };
+  if (opts.shellBlocks !== false) {
+    try {
+      const { renderShellBlocks: renderShellBlocks2 } = await Promise.resolve().then(() => (init_shell_blocks(), shell_blocks_exports));
+      const rendered = await renderShellBlocks2();
+      for (const [tplRel, buf] of rendered) {
+        const rel = tplRel.startsWith("templates/monoforge/") ? tplRel.slice("templates/monoforge/".length) : tplRel.startsWith("templates/monoforge-headless/") ? tplRel.slice("templates/monoforge-headless/".length) : null;
+        if (!rel) continue;
+        const dest = join(dir, rel);
+        const exists = fs.existsSync(dest);
+        if (exists && restamp) {
+          const recorded = priorHashes[rel];
+          const onDisk = sha256(fs.readFileSync(dest));
+          if (recorded && onDisk !== recorded) {
+            skipped.push(rel);
+            continue;
+          }
+        }
+        fs.mkdirSync(dirname(dest), { recursive: true });
+        fs.writeFileSync(dest, buf);
+        copied.push(rel);
+        shellBlocks.rendered++;
+      }
+    } catch (e) {
+      shellBlocks.error = e.message;
+    }
+  }
   const stampDate = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
   const reps = tokenReplacements(cfg, stampDate);
   const touched = [];
@@ -470,6 +551,10 @@ async function stamp(dir, opts = {}) {
       const rel = relative(dir, p);
       if (restamp && skipped.includes(rel)) continue;
       if (restamp && !copied.includes(rel) && rel !== "gitignore.tmpl") continue;
+      if (/\.(?:woff2?|png|jpe?g|gif|webp|ico|pdf|zip|gz)$/i.test(rel)) {
+        touched.push(rel);
+        continue;
+      }
       let s = fs.readFileSync(p, "utf8");
       const before = s;
       for (const [tok, val] of reps) s = s.replaceAll(tok, () => val);
@@ -511,7 +596,7 @@ async function stamp(dir, opts = {}) {
     files: touched,
     hashes
   }, null, 2) + "\n");
-  return { ok: true, dir, filled, manifest: touched.length, skipped, restamp, cfg };
+  return { ok: true, dir, filled, manifest: touched.length, skipped, restamp, cfg, shellBlocks };
 }
 export {
   FS_ADAPTER_METHODS,
